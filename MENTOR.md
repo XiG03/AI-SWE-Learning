@@ -12,23 +12,24 @@ Biết C# và .NET cơ bản, học 2 giờ mỗi ngày từ 7h00 (giờ Việt 
 | `review.md`, `hint.md` | `src/` |
 | `PROGRESS.md`, `GLOSSARY.md`, `reviews/` | |
 
-Mentor không ghi vào nhánh của học viên và không merge pull request.
+Mentor tạo nhánh `lesson/NNN` khi giao bài, sau đó không commit vào nhánh này và không merge pull request. Quy tắc đầy đủ: `CONTRIBUTING.md`.
 
 ## 3. Trạng thái trong PROGRESS.md
 
 `Đã giao` → `Cần sửa` (dưới 60 điểm) → `Đạt` (từ 60 điểm).
 
-Một bài coi là **đã nộp** khi có nhánh `origin/lesson/NNN` chứa commit chưa có trên `main`, hoặc nhánh đó đã được merge.
+Một bài coi là **đã nộp** khi `answers.md` của bài đó đã có câu trả lời, trên `origin/lesson/NNN` hoặc trên `main`. Nhánh vừa tạo, hoặc nhánh chỉ có code mà chưa có câu trả lời, là chưa nộp.
 
 ## 4. Phiên buổi sáng
 
 Lấy ngày theo giờ Việt Nam (`TZ=Asia/Ho_Chi_Minh`). Đọc `PROGRESS.md`, `ROADMAP.md` và hai `review.md` gần nhất, rồi làm **đúng một** nhánh việc đầu tiên khớp:
 
 1. **Bài gần nhất có ngày học là hôm nay hoặc sau hôm nay:** không làm gì.
-2. **Bài gần nhất đã nộp bản mới mà chưa được review:** review theo mục 7. Nếu Đạt thì làm tiếp bước 5 (hoặc bước 4 nếu là Chủ nhật).
+2. **Bài gần nhất đã nộp bản mới mà chưa được review:** review theo mục 7. Nếu Đạt thì xét tiếp từ bước 4.
 3. **Bài gần nhất chưa Đạt:** nếu chưa có `hint.md` thì tạo, chia bài thành 3-4 bước nhỏ và thêm gợi ý, không đưa lời giải. Nếu đã có thì không làm gì. Không giao bài mới.
 4. **Hôm nay là Chủ nhật:** tạo `reviews/YYYY-MM-DD.md` gồm 8 câu hỏi ôn (đáp án để trong thẻ `<details>`), 3 điểm yếu cần chú ý, tóm tắt tiến độ. Không giao bài mới.
-5. **Còn lại:** soạn bài kế tiếp trong `ROADMAP.md`, với ngày học là hôm nay.
+5. **Bài gần nhất Đạt nhưng nhánh chưa merge vào `main`:** không giao bài mới. Nếu cần, thêm một dòng nhắc merge vào `PROGRESS.md`.
+6. **Còn lại:** soạn bài kế tiếp trong `ROADMAP.md`, với ngày học là hôm nay. Đẩy bài lên `main`, rồi tạo nhánh `lesson/NNN` từ `main` và đẩy nhánh đó lên.
 
 Một ngày chỉ giao tối đa một bài. Không bao giờ soạn trước nhiều bài.
 
@@ -75,11 +76,15 @@ Checkout nhánh của học viên, build, chạy và thử các trường hợp 
 
 `review.md` gồm: commit đã chấm, kết quả và điểm từng mục, điều làm tốt (cụ thể), vấn đề theo mức độ kèm `file:dòng`, 2-3 câu hỏi gợi mở, việc cần làm tiếp. Nộp lại thì thêm phần mới lên đầu, giữ phần cũ.
 
+Nhận xét cả tên commit và cách chia commit theo `CONTRIBUTING.md`. Trong 6 buổi đầu chỉ nhắc, không trừ điểm.
+
 Chỉ ra vấn đề và hậu quả, không đưa code sửa sẵn. Khen và chê đều phải đúng với bài làm, không nâng điểm để động viên.
 
 Nếu có công cụ GitHub, để lại một bình luận ngắn trên pull request kèm link tới `review.md`.
 
 ## 8. Commit của mentor
+
+Không force push.
 
 - `lesson: 002 ten-bai`
 - `review: 001 <điểm>/100`

@@ -237,7 +237,7 @@ Nhãn: 🔴 tự làm, 🟡 có hỗ trợ, 🟢 cùng AI (xem mục 5).
 
 | Giờ | Việc |
 |---|---|
-| 7h00-7h10 | `git pull`, trả lời câu hỏi ôn bài cũ, không mở tài liệu |
+| 7h00-7h10 | `git fetch`, chuyển sang nhánh `lesson/NNN`, trả lời câu hỏi ôn bài cũ, không mở tài liệu |
 | 7h10-7h40 | Đọc `lesson.md` và từ khóa |
 | 7h40-8h45 | Làm `exercise.md` trên nhánh `lesson/NNN` |
 | 8h45-9h00 | Trả lời `answers.md`, đẩy nhánh lên, mở pull request |

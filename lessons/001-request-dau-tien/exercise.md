@@ -9,12 +9,11 @@ Có một API chạy được, và mọi request đều được ghi lại thờ
 
 ## Chuẩn bị
 
-Từ thư mục gốc của repo:
+Đọc [CONTRIBUTING.md](../../CONTRIBUTING.md) để biết quy tắc nhánh và commit. Nhánh `lesson/001` đã được tạo sẵn. Từ thư mục gốc của repo:
 
 ```powershell
-git switch main
-git pull
-git switch -c lesson/001
+git fetch
+git switch lesson/001
 ```
 
 ## Yêu cầu
@@ -94,14 +93,24 @@ Xem biến `ASPNETCORE_ENVIRONMENT` trong `Properties/launchSettings.json`.
 
 - Request chậm hơn 500 ms thì ghi log mức `Warning`. Ngưỡng lấy từ `appsettings.json`.
 
+## Commit
+
+Commit theo từng bước thay vì dồn vào cuối buổi. Một cách chia hợp lý:
+
+```text
+feat: create SmartDesk API solution
+feat: add status endpoint
+feat: log request duration
+docs: answer lesson 001 questions
+```
+
+Trước mỗi `git add`, đọc kỹ `git status`: thư mục `bin/` và `obj/` không được xuất hiện.
+
 ## Nộp bài
 
 ```powershell
-git status
-git add .
-git commit -m "lesson 001: status endpoint and request timing"
-git push -u origin lesson/001
+git push
 gh pr create --fill
 ```
 
-Đọc kỹ `git status` trước khi `git add`: thư mục `bin/` và `obj/` không được xuất hiện. Sau đó nhắn mentor "review buổi 1".
+Sau đó nhắn mentor "review buổi 1".
