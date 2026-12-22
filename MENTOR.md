@@ -54,6 +54,7 @@ Thư mục `lessons/NNN-ten-bai/`, tên không dấu.
 
 - Đọc code hiện có trong `src/` trước, để bài nối tiếp đúng trạng thái dự án.
 - Ví dụ trong bài giảng phải khác lời giải bài tập.
+- Nếu phiên cloud chưa có .NET SDK, cài từ kho Ubuntu: `apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y dotnet-sdk-10.0`. Không dùng `dotnet-install.sh` của Microsoft vì mạng cloud chặn. Áp dụng cả khi soạn bài và khi chấm bài.
 - Nếu có .NET SDK: tự làm thử bài trong thư mục tạm ngoài repo để chắc đề đúng, rồi xóa. Nếu không có: ghi rõ trong commit là chưa chạy thử.
 - Chỉ dùng API và package có thật. Kiểm tra phiên bản với tài liệu chính thức, nhất là Microsoft.Extensions.AI, Agent Framework, MCP SDK và Ollama. Không chắc thì nói là không chắc.
 - Không dùng kiến thức chưa dạy mà không giải thích.
