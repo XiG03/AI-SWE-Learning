@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['src/**', '.github/workflows/**']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Find solution
+        id: find
+        run: echo "path=$(find src -name '*.slnx' -o -name '*.sln' | head -n 1)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-dotnet@v6
+        if: steps.find.outputs.path != ''
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        if: steps.find.outputs.path != ''
+        run: dotnet build "${{ steps.find.outputs.path }}"
+
+      - name: Test
+        if: steps.find.outputs.path != ''
+        run: dotnet test "${{ steps.find.outputs.path }}" --no-build
